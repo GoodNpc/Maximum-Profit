@@ -1,0 +1,11 @@
+hari,   jenis_roti,  harga_jual,  jumlah_terjual,  biaya_bahan_per_roti,  biaya_tetap_harian
+1,  Croissant,  12000,  140,  5000,  300000
+2,   Croissant,  13000,  130,  5000,  300000
+3,  Croissant,  14000,  118,  5000,  300000
+4,  Croissant,  15000,  110,  5000,  300000
+5,  Croissant,  15000,  108,  5000,  300000
+6,  Croissant,  16000,  98,  5000,  300000
+7,  Croissant,  17000,  90,  5000,  300000
+8,  Croissant,  18000,  82,  5000,  300000
+9,  Croissant,  19000,  70,  5000,  300000
+10,  Croissant,  20000,  60,  5000,  300000
