@@ -17,10 +17,19 @@ def calculate(csv_filename="data_roti.csv"):
 
         
 
-def optimal(a, b, FC, VC, tax=0.0):
+def optimal(a, b, FC, VC, tax=0.0, oven_capacity=None):
     tax_rate = tax
     effective_multiplier = 1 - tax_rate
-    Q_optimal = (effective_multiplier * a - VC) / (2 * effective_multiplier * b)
+    Q_ideal = (effective_multiplier * a - VC) / (2 * effective_multiplier * b)
+    
+
+    oven_limited = False
+    if oven_capacity is not None and Q_ideal > oven_capacity:
+        Q_optimal = oven_capacity
+        oven_limited = True
+    else:
+        Q_optimal = Q_ideal
+
     P_optimal = a - (b * Q_optimal)
 
     gross_revenue = P_optimal * Q_optimal
@@ -28,12 +37,23 @@ def optimal(a, b, FC, VC, tax=0.0):
     total_cost = FC + (VC * Q_optimal) + tax_amount
     net_profit = gross_revenue - total_cost
 
+    net_price_per_unit = P_optimal * effective_multiplier
+    margin_per_unit = net_price_per_unit - VC
+
+    if margin_per_unit > 0:
+        bep_units = FC / margin_per_unit
+    else:
+        bep_units = 0
+
     return {
+        "Q_ideal": round(Q_ideal),
         "Q_optimal": round(Q_optimal),
         "P_optimal": round(P_optimal),
         "gross_revenue": round(gross_revenue),
         "tax_amount": round(tax_amount),
         "total_cost": round(total_cost),
         "net_profit": round(net_profit),
+        "bep_units": round(bep_units),
+        "oven_limited": oven_limited,
     }
     

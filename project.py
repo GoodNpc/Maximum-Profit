@@ -1,5 +1,6 @@
 from Math import calculate, optimal
 from tax import get_tax_rate
+from oven import daily_oven_capacity
 
 def run_backend_cli():
     # 1. Muat pola pasar (a dan b) dari Math.py
@@ -27,6 +28,46 @@ def run_backend_cli():
             break
      except ValueError:
         print("[ERROR] Invalid input. Please enter numeric values for costs.")
+
+
+    print("\nDaily Oven Capacity Calculator (enter 0 to skip / unlimited):")
+    while True:
+        try:
+            bread_per_batch = int(
+                input("  How many breads fit in 1 baking batch? ")
+            )
+            if bread_per_batch == 0:
+                oven_capacity = None
+                break
+
+            baking_minutes = float(
+                input(
+                    "  How many minutes per batch (baking + prep time)? "
+                )
+            )
+            operating_hours = float(
+                input("  How many hours does the oven operate per day? ")
+            )
+
+            if (
+                bread_per_batch < 0
+                or baking_minutes <= 0
+                or operating_hours <= 0
+            ):
+                print(
+                    "[ERROR] Values must be greater than zero (or enter 0 on the first question to skip).\n"
+                )
+                continue
+
+            oven_capacity = daily_oven_capacity(
+                bread_per_batch, baking_minutes, operating_hours
+            )
+            print(
+                f"-> Max Daily Oven Capacity: {oven_capacity} units / day"
+            )
+            break
+        except ValueError:
+            print("[ERROR] Invalid input. Please enter numeric values only.\n")
 
     print("\nSelect Applicable Indonesian Tax Scheme:")
     print("  [1] No Tax / UMKM Omzet < 500 Juta (0%)")
@@ -66,14 +107,21 @@ def run_backend_cli():
 
         
 
-    result = optimal(a, b, FC, VC, tax=total_tax)
+    result = optimal(a, b, FC, VC, tax=total_tax,oven_capacity=oven_capacity)
 
     print("\n=====================================================")
     print("         OPTIMAL PRODUCTION & PRICING REPORT         ")
     print("=====================================================")
     print(f"Applied Tax Scheme        : {applied_tax_names}")
-    print(f"Optimal Production Target : {result['Q_optimal']} units / day")
+    print(f"Total Tax Rate            : {total_tax * 100:.1f}%")
+    print(f"Mathematical Ideal Target : {result['Q_ideal']} units / day")
+    print(f"Final Production Target   : {result['Q_optimal']} units / day")
+    if result["oven_limited"]:
+        print(
+            "  [NOTE] Production is capped by your daily oven capacity!"
+        )
     print(f"Optimal Selling Price     : IDR {result['P_optimal']:,}")
+    print(f"Break-Even Point (BEP)    : {result['bep_units']} units / day")
     print("-----------------------------------------------------")
     print(f"Projected Gross Revenue   : IDR {result['gross_revenue']:,}")
     print(f"Estimated Daily Tax       : IDR {result['tax_amount']:,}")
