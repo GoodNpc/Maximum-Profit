@@ -113,15 +113,8 @@ def run_backend_cli():
     print("         OPTIMAL PRODUCTION & PRICING REPORT         ")
     print("=====================================================")
     print(f"Applied Tax Scheme        : {applied_tax_names}")
-    print(f"Total Tax Rate            : {total_tax * 100:.1f}%")
-    print(f"Mathematical Ideal Target : {result['Q_ideal']} units / day")
-    print(f"Final Production Target   : {result['Q_optimal']} units / day")
-    if result["oven_limited"]:
-        print(
-            "  [NOTE] Production is capped by your daily oven capacity!"
-        )
+    print(f"Optimal Production Target : {result['Q_optimal']} units / day")
     print(f"Optimal Selling Price     : IDR {result['P_optimal']:,}")
-    print(f"Break-Even Point (BEP)    : {result['bep_units']} units / day")
     print("-----------------------------------------------------")
     print(f"Projected Gross Revenue   : IDR {result['gross_revenue']:,}")
     print(f"Estimated Daily Tax       : IDR {result['tax_amount']:,}")
