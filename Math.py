@@ -3,17 +3,39 @@ import pandas as pd
 import os
 
 
-def calculate(csv_filename="data_roti.csv"):
-    base_dir = os.path.dirname(os.path.abspath(__file__))
-    csv_path = os.path.join(base_dir, "data_roti.csv")
-    df = pd.read_csv(csv_path, skipinitialspace=True)
-    Q = df["jumlah_terjual"].values
-    P = df["harga_jual"].values
+def calculate(df):
+    if isinstance(df, str):
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        csv_path = os.path.join(base_dir, "data_roti.csv")
+        df = pd.read_csv(csv_path, skipinitialspace=True)
+    df.columns = df.columns.str.strip()  
+
+
+    Q = (
+        df["jumlah_terjual"]
+        .astype(str)
+        .str.replace(r"[^\d]", "", regex=True)
+        .astype(float)
+        .values
+    )
+    P = (
+        df["harga_jual"]
+        .astype(str)
+        .str.replace(r"[^\d]", "", regex=True)
+        .astype(float)
+        .values
+    )
 
     kemiringan, titik_potong = np.polyfit(Q, P, 1)
     a = titik_potong
     b = -kemiringan
+
+    if b <= 0:
+        raise ValueError(
+            "Invalid market pattern: Higher prices must correspond to lower sales volume in your CSV."
+        )
     return a, b
+
 
         
 

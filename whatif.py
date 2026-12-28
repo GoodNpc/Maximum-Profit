@@ -56,16 +56,3 @@ def run_what_if(
         "price_diff": price_diff,
     }
 
-if __name__ == "__main__":
-    from Math import calculate
-
-    a, b = calculate("data_roti.csv")
-    hasil = run_what_if(
-        a, b, base_FC=166667, base_VC=10000, base_tax=0.005, vc_change_pct=20
-    )
-    print("Normal Profit   :", hasil["baseline"]["net_profit"])
-    print(
-        "Simulated Profit:",
-        hasil["simulated"]["net_profit"],
-        f"({hasil['profit_diff']:+,})",
-    )
