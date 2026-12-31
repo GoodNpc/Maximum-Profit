@@ -2,7 +2,7 @@
 
 An interactive web application built for **Cosmo Hacks 2026** (*Tech for Student & Community Life*) that helps local community bakeries and student-run food businesses optimize daily bread production and pricing using **Linear Regression** and **Differential Calculus**.
 
-🔗 **Live App:** [Tempelkan URL Streamlit Cloud kamu di sini]
+🔗 **Live App:** https://we8jso5ryp4pdkna8duqgn.streamlit.app/
 
 ---
 
